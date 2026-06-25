@@ -4,6 +4,12 @@ Versión web del monitor de Turbo Boost. **React + Tailwind** en el frontend y *
 
 Migración de la lógica de `switch-turbo-monitor` (PyQt6) a arquitectura API + web local.
 
+## Origen y licencia
+
+Este proyecto es un **fork** de [Switch Turbo Monitor](https://github.com/PunchiSoft/switch-turbo-monitor) (PunchiSoft). La lógica del backend y gran parte del comportamiento provienen de esa aplicación de escritorio.
+
+El proyecto original se distribuye bajo la [licencia MIT](https://github.com/PunchiSoft/switch-turbo-monitor/blob/main/LICENSE). Los derechos de autor del código original corresponden a sus autores.
+
 ## Requisitos
 
 - Docker en marcha
@@ -75,4 +81,4 @@ frontend/src/
 - **GPU NVIDIA:** se montan `nvidia-smi`, `libnvidia-ml` y `/dev/nvidia*` del host. Requiere drivers NVIDIA instalados en Fedora.
 - Cambios de turbo/perfil usan **pkexec**; aparecerá el diálogo de PolicyKit de tu escritorio.
 - La pestaña Requisitos es **solo lectura** (no instala paquetes en el host).
-- El proyecto original `switch-turbo-monitor` no se modifica.
+- El repositorio original [PunchiSoft/switch-turbo-monitor](https://github.com/PunchiSoft/switch-turbo-monitor) no se modifica desde aquí.
