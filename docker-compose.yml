@@ -1,0 +1,43 @@
+services:
+  api:
+    build: ./backend
+    init: true
+    network_mode: host
+    privileged: true
+    entrypoint: ["/usr/local/bin/docker-entrypoint.sh"]
+    volumes:
+      - ./backend:/app
+      - /sys:/sys
+      - /proc:/proc
+      - /run/dbus:/run/dbus
+      - /etc/os-release:/etc/os-release:ro
+      # GPU NVIDIA del host
+      - /usr/bin/nvidia-smi:/usr/bin/nvidia-smi:ro
+      - /usr/lib64:/host-lib64:ro
+    devices:
+      - /dev/nvidia0
+      - /dev/nvidiactl
+      - /dev/nvidia-uvm
+      - /dev/nvidia-uvm-tools
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --no-access-log --log-level warning
+    environment:
+      - WATCHFILES_FORCE_POLLING=true
+      - DISPLAY=${DISPLAY:-}
+      - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-}
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-}
+      - DBUS_SESSION_BUS_ADDRESS=${DBUS_SESSION_BUS_ADDRESS:-}
+
+  frontend:
+    build: ./frontend
+    init: true
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+      - CHOKIDAR_USEPOLLING=true
+    command: npm run dev -- --host 0.0.0.0 --port 3000
+    depends_on:
+      - api
